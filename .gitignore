@@ -1,0 +1,7 @@
+# Sifreler ve gizli ayarlar GitHub'a gitmesin
+.env
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -10,6 +10,10 @@ Veritabanı dersi projesi. Kullanıcıların mesaj, belge ve erişim talimatlar�
 - GitHub: https://github.com/miratyldrm/dijital-miras-platformu
 - Trello (iş takibi): https://trello.com/b/kbMqzJyk/dijital-miras-platformu
 
+## ER Diyagramı
+
+Varlık-ilişki diyagramı ve normalizasyon notları: [docs/er_diagram.md](docs/er_diagram.md)
+
 ## Tablolar (10)
 
 `rol`, `kullanici`, `kasa`, `kasa_ogesi`, `kasa_varis`, `tetikleyici`, `onay_adimi`, `teslimat`, `bildirim`, `erisim_logu`

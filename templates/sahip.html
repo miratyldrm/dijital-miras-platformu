@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_tablo.html" import tablo %}
+{% block icerik %}
+<h4>Kasalarım</h4>
+{{ tablo(kasalar, "Henüz kasanız yok.") }}
+
+<h4 class="mt-4">Kasaya varis ekle</h4>
+<form method="post" action="{{ url_for('varis_ekle') }}" class="row g-2 bg-white p-3 border rounded">
+  <div class="col-md-4">
+    <label class="form-label">Kasa</label>
+    <select name="kasa_id" class="form-select" required>
+      {% for k in kasalar %}<option value="{{ k.kasa_id }}">{{ k.baslik }} ({{ k.durum }})</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Varis</label>
+    <select name="varis_id" class="form-select" required>
+      {% for a in adaylar %}<option value="{{ a.kullanici_id }}">{{ a.ad_soyad }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <label class="form-label">Yakınlık</label>
+    <input name="yakinlik" class="form-control" placeholder="es, cocuk...">
+  </div>
+  <div class="col-md-2 d-flex align-items-end">
+    <button class="btn btn-primary w-100">Ekle</button>
+  </div>
+</form>
+
+<h4 class="mt-4">Bildirimlerim</h4>
+{{ tablo(bildirimler, "Bildirim yok.") }}
+{% endblock %}

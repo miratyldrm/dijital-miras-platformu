@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block baslik %}Giriş{% endblock %}
+{% block icerik %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="mb-3">Giriş</h4>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">E-posta</label>
+            <input name="eposta" type="email" class="form-control" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Şifre</label>
+            <input name="sifre" type="password" class="form-control" required>
+          </div>
+          <button class="btn btn-primary w-100">Giriş yap</button>
+        </form>
+      </div>
+    </div>
+    <div class="card mt-3">
+      <div class="card-body small">
+        <strong>Demo hesaplar</strong> (hepsinin şifresi <code>demo123</code>)
+        <ul class="mb-0">
+          <li>Yönetici: <code>yonetici@miras.com</code></li>
+          <li>Kasa sahibi: <code>mehmet.demir@miras.com</code></li>
+          <li>Varis: <code>elif.demir@miras.com</code></li>
+          <li>Onaylayıcı: <code>gul.sahin@miras.com</code> / <code>murat.ozkan@miras.com</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

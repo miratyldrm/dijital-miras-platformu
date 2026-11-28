@@ -96,6 +96,12 @@ ALTER PROCEDURE sp_onay_ver(INTEGER, INTEGER, VARCHAR)
 ALTER PROCEDURE sp_teslimat_baslat(INTEGER)
     SECURITY DEFINER SET search_path = public, pg_temp;
 
+-- Procedure'ler ve view'lar bu fonksiyonu rol yetkisiyle cagirdigi icin o da
+-- SECURITY DEFINER olmali (rol tetikleyici/onay_adimi tablosuna erisemez).
+-- Sadece true/false dondurur, tablo icerigi sizmaz.
+ALTER FUNCTION fn_kasa_teslime_hazir_mi(INTEGER)
+    SECURITY DEFINER SET search_path = public, pg_temp;
+
 -- Varsayilan olarak herkes calistirabilir (PUBLIC); once herkesten alip sonra verelim
 REVOKE ALL ON PROCEDURE sp_varis_ekle(INTEGER, INTEGER, VARCHAR) FROM PUBLIC;
 REVOKE ALL ON PROCEDURE sp_onay_ver(INTEGER, INTEGER, VARCHAR)   FROM PUBLIC;

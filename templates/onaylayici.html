@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_tablo.html" import tablo %}
+{% block icerik %}
+<h4>Onayımı bekleyenler</h4>
+<p class="text-muted small">Sadece sırası gelmiş adımlar görünür.</p>
+{% if onaylar %}
+  <table class="table table-sm bg-white align-middle">
+    <thead class="table-dark"><tr><th>Kasa</th><th>Sıra</th><th>Karar</th></tr></thead>
+    <tbody>
+    {% for o in onaylar %}
+      <tr>
+        <td>{{ o.kasa_baslik }}</td>
+        <td>{{ o.sira }}</td>
+        <td>
+          <form method="post" action="{{ url_for('onay_karar') }}" class="d-inline">
+            <input type="hidden" name="kasa_id" value="{{ o.kasa_id }}">
+            <button name="karar" value="onaylandi" class="btn btn-sm btn-success">Onayla</button>
+            <button name="karar" value="reddedildi" class="btn btn-sm btn-danger">Reddet</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="text-muted">Bekleyen onayınız yok.</p>
+{% endif %}
+
+<h4 class="mt-4">Bildirimlerim</h4>
+{{ tablo(bildirimler, "Bildirim yok.") }}
+{% endblock %}

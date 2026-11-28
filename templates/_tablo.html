@@ -1,0 +1,27 @@
+{# Herhangi bir sorgu sonucunu (sozluk listesi) tabloya ceviren ortak makro #}
+{% macro tablo(satirlar, bos="Kayıt yok.") %}
+  {% if satirlar %}
+    <div class="table-responsive">
+      <table class="table table-sm table-striped align-middle bg-white">
+        <thead class="table-dark"><tr>
+          {% for k in satirlar[0].keys() %}<th>{{ k }}</th>{% endfor %}
+        </tr></thead>
+        <tbody>
+        {% for s in satirlar %}
+          <tr>
+          {% for v in s.values() %}
+            <td>
+              {% if v is none %}
+              {% elif v.strftime is defined %}{{ v.strftime('%d.%m.%Y %H:%M') }}
+              {% else %}{{ v }}{% endif %}
+            </td>
+          {% endfor %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted">{{ bos }}</p>
+  {% endif %}
+{% endmacro %}

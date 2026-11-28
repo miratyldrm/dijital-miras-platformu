@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_tablo.html" import tablo %}
+{% block icerik %}
+<h4>Bana bırakılan kasalar</h4>
+<p class="text-muted small">Teslimat gerçekleşene kadar içerik gizlidir.</p>
+{{ tablo(icerik, "Size bırakılan bir kasa yok.") }}
+
+<h4 class="mt-4">Bildirimlerim</h4>
+{{ tablo(bildirimler, "Bildirim yok.") }}
+{% endblock %}

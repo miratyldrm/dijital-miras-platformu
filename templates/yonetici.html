@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_tablo.html" import tablo %}
+{% block icerik %}
+<h4>Kasalar</h4>
+<table class="table table-sm table-striped bg-white align-middle">
+  <thead class="table-dark"><tr>
+    <th>#</th><th>Başlık</th><th>Sahip</th><th>Durum</th><th>Öğe</th><th>Varis</th><th>Tetikleyici</th><th>Teslime hazır</th><th></th>
+  </tr></thead>
+  <tbody>
+  {% for k in kasalar %}
+    <tr>
+      <td>{{ k.kasa_id }}</td><td>{{ k.baslik }}</td><td>{{ k.sahip_adi }}</td>
+      <td>{{ k.durum }}</td><td>{{ k.oge_sayisi }}</td><td>{{ k.varis_sayisi }}</td>
+      <td>{{ k.tetikleyici_turu or '' }} {{ k.tetikleyici_durumu or '' }}</td>
+      <td>{% if k.hazir %}<span class="badge bg-success">evet</span>{% else %}<span class="badge bg-secondary">hayır</span>{% endif %}</td>
+      <td>
+        {% if k.hazir %}
+        <form method="post" action="{{ url_for('teslimat_baslat') }}">
+          <input type="hidden" name="kasa_id" value="{{ k.kasa_id }}">
+          <button class="btn btn-sm btn-primary">Teslimatı başlat</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h4 class="mt-4">Onay zinciri durumu</h4>
+{{ tablo(zincirler) }}
+
+<h4 class="mt-4">Yaklaşan teslimatlar</h4>
+{{ tablo(yaklasan, "Yaklaşan teslimat yok.") }}
+
+<h4 class="mt-4">Teslimat geçmişi</h4>
+{{ tablo(teslimatlar, "Henüz teslimat yok.") }}
+
+<h4 class="mt-4">Kullanıcılar <small class="text-muted">(kişisel veriler maskeli)</small></h4>
+{{ tablo(kullanicilar) }}
+
+<h4 class="mt-4">Kullanıcı aktivitesi</h4>
+{{ tablo(aktivite) }}
+{% endblock %}

@@ -11,26 +11,24 @@
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
--- 0) Tekrar calistirilabilsin: varsa rolleri ve verilen yetkileri temizle
+-- 0) + 1) Roller (NOLOGIN: dogrudan giris yapilmaz; uygulama SET ROLE ile kullanir)
+--
+-- Tekrar calistirilabilsin: roller sunucu geneli oldugu icin (tum veritabanlari
+-- ortak) rol varsa SILINMEZ; sadece bu veritabanindaki eski yetkileri temizleriz
+-- (DROP OWNED BY) ve rol yoksa olustururuz. Boylece baska bir veritabaninda
+-- ayni rolleri kullanan kurulum varsa da betik hata vermez.
 -- ---------------------------------------------------------------------
 DO $$
 DECLARE r TEXT;
 BEGIN
     FOREACH r IN ARRAY ARRAY['rol_yonetici','rol_sahip','rol_varis','rol_onaylayici'] LOOP
         IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r) THEN
-            EXECUTE format('DROP OWNED BY %I', r);   -- once verilen yetkileri sil
-            EXECUTE format('DROP ROLE %I', r);
+            EXECUTE format('DROP OWNED BY %I', r);   -- bu veritabanindaki yetkileri sil
+        ELSE
+            EXECUTE format('CREATE ROLE %I NOLOGIN', r);
         END IF;
     END LOOP;
 END $$;
-
--- ---------------------------------------------------------------------
--- 1) Roller (NOLOGIN: dogrudan giris yapilmaz; uygulama SET ROLE ile kullanir)
--- ---------------------------------------------------------------------
-CREATE ROLE rol_yonetici  NOLOGIN;
-CREATE ROLE rol_sahip     NOLOGIN;
-CREATE ROLE rol_varis     NOLOGIN;
-CREATE ROLE rol_onaylayici NOLOGIN;
 
 -- ---------------------------------------------------------------------
 -- 2) "Aktif kullanici" fonksiyonu: oturum degiskenini okur

@@ -71,7 +71,10 @@ python app.py                      # http://127.0.0.1:5000
 | Yönetici | yonetici@miras.com |
 | Kasa sahibi | mehmet.demir@miras.com |
 | Varis | elif.demir@miras.com |
-| Onaylayıcı | murat.ozkan@miras.com |
+| Onaylayıcı | gul.sahin@miras.com (kasa 2'de sırası gelen) |
+
+Demo akışı (kasa 2): `elif.demir` içeriği gizli görür → `gul.sahin` onaylar → `yonetici` teslimatı başlatır → `elif.demir` içeriği açık görür.
+Onay zinciri sıralıdır: kasa 2'de `murat.ozkan` 1. adımı seed'de zaten onayladı, sıra `gul.sahin`'dedir.
 
 ## Performans sonuçları (200.000 satırlık `erisim_logu`)
 
@@ -88,4 +91,4 @@ python app.py                      # http://127.0.0.1:5000
 - [x] Stored procedure, view, kullanıcı tanımlı fonksiyon
 - [x] Roller, yetkilendirme ve maskeleme
 - [x] Flask ön yüzü
-- [ ] Uçtan uca test ve sunum
+- [x] Uçtan uca test ve sunum

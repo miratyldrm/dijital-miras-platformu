@@ -28,8 +28,14 @@ Tarih aralığı sorgusu için **BRIN** seçtim, çünkü loglar zaman sırasıy
 "Dört rol var: sahip, varis, onaylayıcı, yönetici. Roller tablolara doğrudan erişemiyor; sadece view okuyup procedure çalıştırabiliyorlar. Flask her istekte `SET LOCAL ROLE` ile kullanıcının rolüne geçiyor. Yani yetki kontrolü uygulamada değil, veritabanında yapılıyor; kodda hata olsa bile veritabanı izin vermediği veriyi döndürmüyor.
 Maskeleme olarak varis, teslimattan önce kasanın içeriğini göremiyor, 'teslimata kadar gizli' yazısını görüyor. Yönetici ise e-posta, telefon ve TC numarasını maskeli görüyor."
 
-**Canlı demo (varsa, 2 dk):** varis olarak giriş yap, içeriğin gizli olduğunu göster → onaylayıcı olarak onay ver → yönetici olarak teslimatı başlat → varisle tekrar gir, içerik açık.
-Demo giriş bilgileri: `elif.demir@miras.com`, `murat.ozkan@miras.com`, `yonetici@miras.com`; şifre `demo123`. (Zincirdeki diğer onaylayıcılar: `gul.sahin@miras.com`, `orhan.tas@miras.com`.)
+**Canlı demo (varsa, 2 dk), kasa 2 "Banka ve Sifre Talimatlari":** varis olarak giriş yap, içeriğin gizli olduğunu göster → onaylayıcı olarak onay ver → yönetici olarak teslimatı başlat → varisle tekrar gir, içerik açık.
+Demo giriş bilgileri (şifre hepsinde `demo123`):
+1. `elif.demir@miras.com` (kasa 2'nin varisi): içerik "teslimata kadar gizli".
+2. `gul.sahin@miras.com` (onaylayıcı): kasa 2'de sırası gelen kişi. Onayla, kasa teslime hazır olur. (Kasa 2'nin 1. adımı `murat.ozkan@miras.com` seed'de zaten onaylı, onunla girme.)
+3. `yonetici@miras.com`: kasa 2 için "Teslimatı başlat".
+4. `elif.demir@miras.com` ile tekrar gir: içerik açık.
+
+Not: Demo bir kez çalıştırılınca kasa 2 teslim edilir; tekrar göstermek için `02`, `07`, `08` SQL dosyalarını sırayla yeniden çalıştır.
 
 ## 8. Bağlantılar (15 sn)
 "Kaynak kod ve iş takibi bağlantıları ekranda. Dinlediğiniz için teşekkür ederim, sorularınız varsa alayım."

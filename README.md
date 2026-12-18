@@ -14,6 +14,8 @@ Veritabanı dersi projesi. Kullanıcıların mesaj, belge ve erişim talimatlar�
 
 Varlık-ilişki diyagramı ve normalizasyon notları: [docs/er_diagram.md](docs/er_diagram.md)
 
+![ER diyagramı](docs/er_diyagram.png)
+
 ## Tablolar (10)
 
 `rol`, `kullanici`, `kasa`, `kasa_ogesi`, `kasa_varis`, `tetikleyici`, `onay_adimi`, `teslimat`, `bildirim`, `erisim_logu`

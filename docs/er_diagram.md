@@ -2,6 +2,10 @@
 
 `sql/01_schema.sql` dosyasındaki 10 tablonun varlık-ilişki diyagramı.
 
+![ER diyagramı](er_diyagram.png)
+
+Aşağıda aynı diyagramın Mermaid kodu var:
+
 ```mermaid
 erDiagram
     rol ||--o{ kullanici : "rolü belirler"

@@ -24,8 +24,9 @@ Tarih aralığı sorgusu için **BRIN** seçtim, çünkü loglar zaman sırasıy
 "7 view var; örneğin kasa özeti, onay zinciri durumu, teslimat geçmişi. 3 kullanıcı tanımlı fonksiyon var: kasanın teslime hazır olup olmadığını, kalan günü ve TC numarasını maskelemeyi hesaplıyor.
 3 stored procedure iş kurallarını veritabanında tutuyor: varis ekleme, onay verme ve teslimatı başlatma. Mesela sırası gelmeyen onaylayıcı onay veremiyor, hazır olmayan kasa teslim edilemiyor."
 
-## 7. Yetkilendirme ve maskeleme (1,5 dk)
-"Dört rol var: sahip, varis, onaylayıcı, yönetici. Roller tablolara doğrudan erişemiyor; sadece view okuyup procedure çalıştırabiliyorlar. Flask her istekte `SET LOCAL ROLE` ile kullanıcının rolüne geçiyor. Yani yetki kontrolü uygulamada değil, veritabanında yapılıyor; kodda hata olsa bile veritabanı izin vermediği veriyi döndürmüyor.
+## 7. Mimari, yetkilendirme ve maskeleme (2 dk)
+"Önce mimariye bakalım. Üç katman var: tarayıcı, Flask sunucusu ve PostgreSQL. Ayrı bir API yazmadım; kullanıcı bir butona basınca Flask isteği alıyor, `psycopg` ile veritabanına gidiyor ve cevabı hazır HTML olarak döndürüyor. Yani uygulama klasik bir web sitesi gibi çalışıyor. Flask ince bir katman; asıl kurallar, yetki ve maskeleme PostgreSQL'de.
+Yetki tarafında dört rol var: sahip, varis, onaylayıcı, yönetici. Roller tablolara doğrudan erişemiyor; sadece view okuyup procedure çalıştırabiliyorlar. Flask her istekte `SET LOCAL ROLE` ile kullanıcının rolüne geçiyor. Yani yetki kontrolü uygulamada değil, veritabanında yapılıyor; kodda hata olsa bile veritabanı izin vermediği veriyi döndürmüyor.
 Maskeleme olarak varis, teslimattan önce kasanın içeriğini göremiyor, 'teslimata kadar gizli' yazısını görüyor. Yönetici ise e-posta, telefon ve TC numarasını maskeli görüyor."
 
 **Canlı demo (varsa, 2 dk), kasa 2 "Banka ve Sifre Talimatlari":** varis olarak giriş yap, içeriğin gizli olduğunu göster → onaylayıcı olarak onay ver → yönetici olarak teslimatı başlat → varisle tekrar gir, içerik açık.
